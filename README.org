@@ -1,18 +1,55 @@
-* Intro
+#+TITLE: amread-mode
+#+AUTHOR: stardiviner
 
-This is a minor mode helping user reading. Similar with Spritz (speed read).
+An Emacs minor mode for assisted reading. Inspired by speed reading techniques like Spritz, this mode guides your eyes through text word by word at a configurable pace.
 
 * Screencast
 
 [[file:amread-mode.gif]]
 
+* Installation
+
+** Manual
+
+Clone this repository and add the directory to your =load-path=:
+
+#+begin_src emacs-lisp
+(add-to-list 'load-path "/path/to/amread-mode")
+(require 'amread-mode)
+#+end_src
+
+** use-package
+
+#+begin_src emacs-lisp
+(use-package amread-mode
+  :load-path "/path/to/amread-mode")
+#+end_src
+
 * Usage
 
-1. enable amread-mode with command ~amread-mode~.
-2. stop amread-mode minor mode by pressing =[q]=.
+1. Open any text buffer you want to read.
+2. Run =M-x amread-mode= to start assisted reading.
+3. The cursor will automatically advance through the text.
 
-* Plan
+** Keybindings
 
-- [ ] resume from the position where stoped
-- [ ] support Chinese context
-  - [ ] 自动内容分词，将分词作为一个 word, 在分词的结果上进行移动
+| Key   | Action            |
+|-------+-------------------|
+| =SPC= | Pause or resume   |
+| =q=   | Exit amread-mode  |
+
+* Configuration
+
+Adjust the reading speed by setting the words per second:
+
+#+begin_src emacs-lisp
+(setq amread-wps 3.0)  ; Default is 3.0 words per second
+#+end_src
+
+* Requirements
+
+- Emacs 24.3 or later
+
+* License
+
+This project is licensed under the GNU General Public License v3.0. See the source file for details.

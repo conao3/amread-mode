@@ -27,24 +27,40 @@ Clone this repository and add the directory to your =load-path=:
 
 * Usage
 
-1. Open any text buffer you want to read.
-2. Run =M-x amread-mode= to start assisted reading.
-3. The cursor will automatically advance through the text.
+1. Open a text buffer. Optionally, select the passage you want to read.
+2. Run =M-x amread-mode= to start reading the active region or, without
+   a selection, from the beginning of the accessible buffer.
+3. Follow the highlight as it advances through words. Punctuation and
+   whitespace between words are skipped. Reading stops at the end of
+   the region or buffer.
+
+You can read in more than one buffer at a time; each buffer has its own
+progress. The buffer is read-only while the highlight is advancing.
+Pausing or leaving the mode restores the previous read-only setting.
+Resuming continues with the next word.
 
 ** Keybindings
-
-| Key   | Action            |
-|-------+-------------------|
-| =SPC= | Pause or resume   |
-| =q=   | Exit amread-mode  |
+| Key          | Action           |
+|--------------+------------------|
+| =SPC=        | Pause or resume  |
+| =q= or =C-g= | Exit amread-mode |
 
 * Configuration
 
-Adjust the reading speed by setting the words per second:
+Set =amread-wps= to a positive number of words per second. The default
+is 3.0. Changes take effect when you next start or resume reading.
 
 #+begin_src emacs-lisp
-(setq amread-wps 3.0)  ; Default is 3.0 words per second
+(setq amread-wps 2.5)
 #+end_src
+
+To change the highlight, run =M-x customize-face RET amread-word-face RET=.
+
+* Development
+
+Run =make test= for the ERT suite, or =make check= for strict byte
+compilation followed by tests against the compiled code. Neither
+command fetches any packages or needs a network connection.
 
 * Requirements
 
